@@ -5,6 +5,6 @@ sites:
   - nome: inexistente
     url: https://example.com/naoexiste
   - nome: invalid
-    url: .invalid
+    url: https://dominio-que-nao-existe-12345.invalid
 
 
