@@ -20,7 +20,7 @@ def le_yaml(caminho):
     texto = p.read_text(encoding="utf-8")
     return yaml.safe_load(texto)
 
-def checa_url(url):
+def checa_url(url, timeout):
     """recebe uma url, fazendo um request e rotornando um dict com o resultado montado"""
     try:
         resposta = requests.get(url, timeout=timeout)
@@ -29,33 +29,33 @@ def checa_url(url):
         
 
     except requests.exceptions.Timeout:
-        return montar_resultado(url, status=status, erro="Erro de timeout")
+        return montar_resultado(url, status=None, erro="Erro de timeout")
 
     except requests.exceptions.ConnectionError:
-        return montar_resultado(url, status=status, erro="Erro de conexão")
+        return montar_resultado(url, status=None, erro=f"Erro de conexão")
 
     except requests.exceptions.HTTPError as h:
-        return montar_resultado(url, status=h.status_code, erro=f"Erro de HTTP: {str(h)}")
+        return montar_resultado(url, status=h.response, erro=f"Erro de HTTP: {str(h)}")
 
     except requests.exceptions.RequestException as e:
-        return montar_resultado(url, status=status, erro=f"Erro de requisição: {str(e)}")
+        return montar_resultado(url, status=None, erro=f"Erro de requisição: {str(e)}")
 
-    return montar_resultado(url, status, erro, ok)
+    return montar_resultado(url, status, erro=None)
 
 
-def salvar_json(resultado):
+def salvar_json(resultados, caminho):
     """recebe um dict yaml, e retorna salvando ele em 'resultado.json'"""
     lido = le_yaml(resultado)
     with open("resultado.json", mode="w", encoding="utf-8") as f:
        f.write(json.dumps(lido, indent=4))
 
-def montar_resultado(url, status=None):
+def montar_resultado(url, status=None, erro=None):
     """recebe uma url e um status e devolve um dict com url, status, erro e ok (boolean)"""
     r = {
     "url": url,
     "status": status,
     "ok": status is not None and status < 400,
-    "erro": None
+    "erro": erro
     }
 
     return r
