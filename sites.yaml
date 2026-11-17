@@ -4,7 +4,7 @@ sites:
     url: https://example.com
   - nome: inexistente
     url: https://example.com/naoexiste
-  - nome: invalid
+  - nome: invalido
     url: https://dominio-que-nao-existe-12345.invalid
 
 
