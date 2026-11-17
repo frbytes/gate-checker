@@ -15,7 +15,7 @@ import json
 
 
 def le_yaml(caminho):
-    """recebe um arquivo YAML, le e devolve um dict"""
+    """recebe um arquivo YAML, le e devolve um dict yaml"""
     p = Path(caminho)
     texto = p.read_text(encoding="utf-8")
     return yaml.safe_load(texto)
@@ -44,10 +44,8 @@ def checa_url(url, timeout):
 
 
 def salvar_json(resultados, caminho):
-    """recebe um dict yaml, e retorna salvando ele em 'resultado.json'"""
-    lido = le_yaml(resultado)
-    with open("resultado.json", mode="w", encoding="utf-8") as f:
-       f.write(json.dumps(lido, indent=4))
+    """recebe um dict yaml, e retorna ele salvo em 'resultado.json'"""
+    Path(caminho).write_text(json.dumps(resultados, indent=4))
 
 def montar_resultado(url, status=None, erro=None):
     """recebe uma url e um status e devolve um dict com url, status, erro e ok (boolean)"""
