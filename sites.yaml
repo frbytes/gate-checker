@@ -1,0 +1,10 @@
+timeout: 5
+sites:
+  - nome: exemplo
+    url: https://example.com
+  - nome: inexistente
+    url: https://example.com/naoexiste
+  - nome: invalid
+    url: .invalid
+
+
