@@ -65,8 +65,18 @@ def main():
 
     args = parser.parse_args()
 
+
     try:
+
         config = le_yaml(args.arquivo)
+
+        if not isinstance(config, dict):
+            print("O arquivo precisa ser um dict", file=sys.stderr)
+            sys.exit(1)
+
+        if "sites" not in config or not isinstance(config["sites"], list):
+            print("A chave sites deve existir e ser uma lista", file=sys.stderr)
+            sys.exit(1)
 
     except FileNotFoundError:
         print("Erro: Arquivo não encontrado", file=sys.stderr)
@@ -82,6 +92,10 @@ def main():
         timeout = config.get("timeout", 5)
 
         for site in config["sites"]:
+            if "url" not in site or not site["url"]:
+                print("A lista site precisa conter um item url", file=sys.stderr)
+                sys.exit(1)
+
             url = site["url"]
             url_checada = checa_url(url, timeout)
             nome = site["nome"]
@@ -92,7 +106,6 @@ def main():
             }
 
             resultado_json.append(item_unificado)
-
 
         salvar_json(resultado_json, args.saida)
 
