@@ -29,7 +29,7 @@ def checa_url(url, timeout):
         return montar_resultado(url, status=None, erro="Erro de timeout")
 
     except requests.exceptions.ConnectionError:
-        return montar_resultado(url, status=None, erro=f"Erro de conexão")
+        return montar_resultado(url, status=None, erro=f"Erro de conexao")
 
     except requests.exceptions.HTTPError as h:
         return montar_resultado(url, status=h.response.status_code, erro=f"Erro de HTTP: {str(h)}")
@@ -42,7 +42,7 @@ def checa_url(url, timeout):
 
 def salvar_json(resultados, caminho):
     """recebe um dict yaml, e retorna ele salvo em 'resultado.json'"""
-    Path(caminho).write_text(json.dumps(resultados, indent=4))
+    Path(caminho).write_text(json.dumps(resultados, indent=4), encoding="utf-8")
 
 def montar_resultado(url, status=None, erro=None):
     """recebe uma url e um status e devolve um dict com url, status, erro e ok (boolean)"""
@@ -86,10 +86,12 @@ def main():
             url_checada = checa_url(url, timeout)
             nome = site["nome"]
 
-            resultado_json.append("nome: " + nome)
-            resultado_json.append(url_checada)
+            item_unificado = {
+                "nome": nome,
+                **url_checada
+            }
 
-        
+            resultado_json.append(item_unificado)
 
         salvar_json(resultado_json, args.saida)
 
