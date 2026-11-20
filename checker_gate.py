@@ -66,7 +66,7 @@ def main():
     args = parser.parse_args()
 
     try:
-        sites = le_yaml(args.arquivo)
+        config = le_yaml(args.arquivo)
 
     except FileNotFoundError:
         print("Erro: Arquivo não encontrado", file=sys.stderr)
@@ -79,16 +79,20 @@ def main():
     else:
         resultado_json = []
 
-        timeout = sites["timeout"]
-        resultado_json.append(timeout)
+        timeout = config.get("timeout", 5)
 
-        for site in sites:
-            checa = checa_url(site["url"], timeout)
-            resultado_json.append(checa)
+        for site in config["sites"]:
+            url = site["url"]
+            url_checada = checa_url(url, timeout)
+            nome = site["nome"]
 
-        salvar_json(resultado_json, args.outro)
+            resultado_json.append("nome: " + nome)
+            resultado_json.append(url_checada)
 
         
+
+        salvar_json(resultado_json, args.saida)
+
 
 if __name__ == '__main__':
     main()
