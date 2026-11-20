@@ -4,8 +4,6 @@
 #salvar_json(resultados, caminho)      -> grava a lista em JSON (não lê YAML)
 #main()                                -> argparse, valida o YAML, percorre os sites, salva, mostra erros
 
-
-
 from pathlib import Path
 import requests
 import argparse
@@ -26,7 +24,6 @@ def checa_url(url, timeout):
         resposta = requests.get(url, timeout=timeout)
         status = resposta.status_code
         resposta.raise_for_status()
-        
 
     except requests.exceptions.Timeout:
         return montar_resultado(url, status=None, erro="Erro de timeout")
@@ -35,7 +32,7 @@ def checa_url(url, timeout):
         return montar_resultado(url, status=None, erro=f"Erro de conexão")
 
     except requests.exceptions.HTTPError as h:
-        return montar_resultado(url, status=h.response, erro=f"Erro de HTTP: {str(h)}")
+        return montar_resultado(url, status=h.response.status_code, erro=f"Erro de HTTP: {str(h)}")
 
     except requests.exceptions.RequestException as e:
         return montar_resultado(url, status=None, erro=f"Erro de requisição: {str(e)}")
@@ -60,16 +57,41 @@ def montar_resultado(url, status=None, erro=None):
 
 
 
-#def main():
-#    argparse.ArgumentParser(prog="GATE PYTHON", description="Lê um file YAML que contenha um dict 'sites' com urls, realiza requests dos sites, salvando em resultado.json")
+def main():
+    parser = argparse.ArgumentParser(prog="GATE PYTHON", description="Lê um file YAML que contenha um dict 'sites' com urls, realiza requests dos sites, salvando em resultado.json")
 
- #   parser.add_argument("file_yaml", help="Arquivo YAML")
-  #  parser.add_argument("-o", "--outro", help="Outro local para guardar o resultado")
+    parser.add_argument("arquivo", help="Arquivo YAML")
+    parser.add_argument("-o", "--saida", default="resultado.json", help="Outro local para guardar o resultado")
 
-   # args = parser.parse_args()
-    
-    #try:
-     #   le_yaml(args.file_yaml)
+    args = parser.parse_args()
+
+    try:
+        sites = le_yaml(args.arquivo)
+
+    except FileNotFoundError:
+        print("Erro: Arquivo não encontrado", file=sys.stderr)
+        sys.exit(1)
+
+    except yaml.YAMLError:
+        print("Erro: Arquivo YAML inválido", file=sys.stderr)
+        sys.exit(1)
+
+    else:
+        resultado_json = []
+
+        timeout = sites["timeout"]
+        resultado_json.append(timeout)
+
+        for site in sites:
+            checa = checa_url(site["url"], timeout)
+            resultado_json.append(checa)
+
+        salvar_json(resultado_json, args.outro)
+
+        
+
+if __name__ == '__main__':
+    main()
 
 
 
