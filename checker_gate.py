@@ -50,7 +50,7 @@ def montar_resultado(url, status=None, erro=None):
     "url": url,
     "status": status,
     "ok": status is not None and status < 400,
-    "erro": erro
+    "erro": "Erro de conexão" if status == None else None
     }
 
     return r
