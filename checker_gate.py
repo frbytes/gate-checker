@@ -24,6 +24,7 @@ def checa_url(url, timeout):
         resposta = requests.get(url, timeout=timeout)
         status = resposta.status_code
         resposta.raise_for_status()
+        return montar_resultado(url, status)
 
     except requests.exceptions.Timeout:
         return montar_resultado(url, status=None, erro="Erro de timeout")
@@ -37,10 +38,8 @@ def checa_url(url, timeout):
     except requests.exceptions.RequestException as e:
         return montar_resultado(url, status=None, erro=f"Erro de requisição: {str(e)}")
 
-    return montar_resultado(url, status, erro=None)
 
-
-def salvar_json(resultados, caminho):
+def salvar_json(resultados, caminho):   
     """recebe um dict yaml, e retorna ele salvo em 'resultado.json'"""
     Path(caminho).write_text(json.dumps(resultados, indent=4, ensure_ascii=False), encoding="utf-8")
 
@@ -50,7 +49,7 @@ def montar_resultado(url, status=None, erro=None):
     "url": url,
     "status": status,
     "ok": status is not None and status < 400,
-    "erro": "Erro de conexão" if status == None else None
+    "erro": erro
     }
 
     return r
