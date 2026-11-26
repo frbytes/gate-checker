@@ -3,7 +3,7 @@ FROM python:3.14.4-slim
 WORKDIR /gate-checker
 
 COPY requirements-docker.txt .
-RUN pip install -r requirements.txt
+RUN pip install -r requirements-docker.txt
 
 COPY . .
 
