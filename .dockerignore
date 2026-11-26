@@ -1,0 +1,8 @@
+pycache/
+venv/
+test_gate.py
+.git/
+.gitignore
+.pytest_cache/
+resultado.json
+requirements.txt
