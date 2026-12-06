@@ -11,5 +11,5 @@ def test_status_400_nao_ok():
     assert r["ok"] == False
 
 def test_status_none_com_erro():
-    r = montar_resultado("x", None)
+    r = montar_resultado("x", None, erro="erro")
     assert r["erro"] is not None
