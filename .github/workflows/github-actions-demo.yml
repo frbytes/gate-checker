@@ -1,1 +1,10 @@
+name: Demo Diz oi
 
+on: push
+
+jobs:
+  saudacao:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Diz oi
+        run: echo oi
