@@ -1,5 +1,5 @@
 # gate-checker
-
+# Linha para o push da branch
 [![Tests](https://github.com/frbytes/gate-checker/actions/workflows/tests.yml/badge.svg)](https://github.com/frbytes/gate-checker/actions/workflows/tests.yml)
 
 A small command-line tool that checks whether a list of websites is up and saves the results to a JSON file.
