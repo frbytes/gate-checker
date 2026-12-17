@@ -1,4 +1,4 @@
-name: Testes Python
+name: Testes Python com build Docker
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  pytest:
+  testes:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout do código
@@ -29,3 +29,23 @@ jobs:
 
       - name: Rodar testes
         run: pytest -v
+  build-and-push:
+      needs: testes
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      runs-on: ubuntu-latest
+      steps:
+        - name: Checkout do códig
+          uses: actions/checkout@v
+          
+        - name: Login no Docker hub
+          uses: docker/login-actions@v3
+          with:
+            username: ${{ secrets.DOCKERHUB_USERNAME }}
+            password: ${{ secrets.DOCKERHUB_TOKEN }}
+            
+        - name: Build e push da imagem
+          uses: docker/build-push-action@v6
+          with:
+            context: .
+            push: true
+            tags frbytes/gate-checker:latest frbytes/gate-checker:${{ github.sha }}
