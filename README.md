@@ -1,6 +1,8 @@
 # gate-checker
-# Outra linha para o pull 
+ 
 [![Tests](https://github.com/frbytes/gate-checker/actions/workflows/tests.yml/badge.svg)](https://github.com/frbytes/gate-checker/actions/workflows/tests.yml)
+
+linha do pull
 
 A small command-line tool that checks whether a list of websites is up and saves the results to a JSON file.
 
