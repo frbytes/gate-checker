@@ -4,7 +4,7 @@ RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 WORKDIR /gate-checker
 
 COPY requirements-docker.txt .
-RUN RUN python -m pip install --upgrade pip \
+RUN python -m pip install --upgrade pip \
     && python -m pip install -r requirements-docker.txt
 
 COPY . .
