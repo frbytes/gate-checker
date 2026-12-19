@@ -44,11 +44,6 @@ jobs:
           docker build --no-cache -t frbytes/gate-checker:${{ github.sha }} .
           docker save frbytes/gate-checker:${{ github.sha }} -o /tmp/gate-checker.tar
 
-      - name: Auditar setuptools na imagem gerada
-        run: |
-          docker run --rm --entrypoint python3 frbytes/gate-checker:${{ github.sha }} -m pip list || true
-          docker run --rm --entrypoint "" frbytes/gate-checker:${{ github.sha }} find / -name "*setuptools*" 2>/dev/null || true
-
       - name: Rodar Trivy scanner no tar da imagem
         uses: aquasecurity/trivy-action@v0.36.0
         with:
