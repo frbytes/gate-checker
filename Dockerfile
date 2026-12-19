@@ -4,8 +4,8 @@ RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 WORKDIR /gate-checker
 
 COPY requirements-docker.txt .
-RUN python -m pip install --upgrade pip \
-    && python -m pip install -r requirements-docker.txt
+RUN python -m pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" \
+    && python -m pip install --no-cache-dir -r requirements-docker.txt
 
 COPY . .
 
