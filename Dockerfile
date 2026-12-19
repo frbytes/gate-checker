@@ -5,7 +5,8 @@ WORKDIR /gate-checker
 
 COPY requirements-docker.txt .
 RUN python -m pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" \
-    && python -m pip install --no-cache-dir -r requirements-docker.txt
+    && python -m pip install --no-cache-dir -r requirements-docker.txt \
+    && python -m pip uninstall -y setuptools wheel || true
 
 COPY . .
 
